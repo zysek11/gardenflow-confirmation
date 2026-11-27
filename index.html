@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#f5f7ef">
+    <title>Gardenflow — potwierdzenie adresu e-mail</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+          BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #f5f7ef;
+        color: #23332a;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        display: grid;
+        min-height: 100vh;
+        margin: 0;
+        padding: 24px;
+        place-items: center;
+        background:
+          radial-gradient(ellipse at 12% 8%, #e4edda 0, transparent 42%),
+          radial-gradient(ellipse at 92% 92%, #e8eee1 0, transparent 38%),
+          #f5f7ef;
+      }
+
+      .card {
+        width: min(100%, 520px);
+        padding: clamp(28px, 7vw, 52px);
+        border: 1px solid #e1e8dc;
+        border-radius: 28px;
+        background: rgb(255 255 255 / 92%);
+        box-shadow: 0 24px 70px rgb(36 57 42 / 10%);
+        text-align: center;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 36px;
+        color: #315b3c;
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .mark {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border-radius: 14px;
+        background: #e8f0e2;
+      }
+
+      .mark svg {
+        width: 25px;
+        height: 25px;
+      }
+
+      .status-icon {
+        display: grid;
+        width: 68px;
+        height: 68px;
+        margin: 0 auto 22px;
+        place-items: center;
+        border-radius: 50%;
+        background: #e8f0e2;
+        color: #315b3c;
+      }
+
+      .status-icon svg {
+        width: 34px;
+        height: 34px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(1.7rem, 6vw, 2.15rem);
+        letter-spacing: -0.04em;
+        line-height: 1.15;
+      }
+
+      .message {
+        margin: 16px 0 0;
+        color: #5e6d61;
+        font-size: 1rem;
+        line-height: 1.7;
+      }
+
+      .action {
+        display: inline-flex;
+        min-height: 50px;
+        align-items: center;
+        justify-content: center;
+        margin-top: 28px;
+        padding: 0 24px;
+        border-radius: 14px;
+        background: #315b3c;
+        color: #fff;
+        font-weight: 650;
+        text-decoration: none;
+        transition: background-color 140ms ease, transform 140ms ease;
+      }
+
+      .action:hover {
+        transform: translateY(-1px);
+        background: #264a30;
+      }
+
+      .action:focus-visible {
+        outline: 3px solid #8eaf78;
+        outline-offset: 3px;
+      }
+
+      .action[hidden] {
+        display: none;
+      }
+
+      .hint {
+        margin: 18px 0 0;
+        color: #718074;
+        font-size: 0.88rem;
+        line-height: 1.55;
+      }
+
+      .hint[hidden] {
+        display: none;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          background: #18231b;
+          color: #e9f0e7;
+        }
+
+        body {
+          background:
+            radial-gradient(ellipse at 12% 8%, #263a2b 0, transparent 42%),
+            radial-gradient(ellipse at 92% 92%, #26352a 0, transparent 38%),
+            #18231b;
+        }
+
+        .card {
+          border-color: #354638;
+          background: rgb(34 47 37 / 94%);
+          box-shadow: 0 24px 70px rgb(0 0 0 / 22%);
+        }
+
+        .brand,
+        .status-icon {
+          color: #c6dfba;
+        }
+
+        .mark,
+        .status-icon {
+          background: #304733;
+        }
+
+        .message {
+          color: #c1cec0;
+        }
+
+        .hint {
+          color: #a6b5a5;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card" aria-live="polite">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M19.5 4.5c-7.7.2-12.1 2.1-12.1 7.3 0 2.4 1.8 4 4.1 4 5.2 0 7.1-4.4 8-11.3Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4.5 20c1.9-4.4 5.2-7.5 10.1-10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Gardenflow</span>
+      </div>
+
+      <div class="status-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="m5 12.5 4.3 4.2L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <h1 id="title">Sprawdzamy potwierdzenie…</h1>
+      <p class="message" id="message">Za chwilę pokażemy dalsze kroki.</p>
+      <a class="action" id="open-app" href="#" hidden></a>
+      <p class="hint" id="hint" hidden></p>
+    </main>
+
+    <script>
+      (() => {
+        const isPolish = navigator.language.toLowerCase().startsWith("pl");
+        const messages = isPolish
+          ? {
+              confirmedTitle: "Adres e-mail potwierdzony",
+              confirmedMessage:
+                "Twoje konto Gardenflow jest gotowe. Na komputerze możesz zamknąć tę stronę, otworzyć aplikację na telefonie i zalogować się.",
+              confirmedMobileMessage:
+                "Twój adres e-mail został potwierdzony. Otwórz Gardenflow, aby dokończyć logowanie.",
+              openApp: "Otwórz Gardenflow",
+              mobileHint:
+                "Jeśli aplikacja nie otworzy się po wybraniu przycisku, wróć do niej i zaloguj się.",
+              errorTitle: "Nie udało się potwierdzić adresu",
+              errorMessage:
+                "Ten link jest nieprawidłowy albo wygasł. Poproś o wysłanie nowego linku potwierdzającego.",
+              missingTitle: "Potwierdzenie adresu e-mail",
+              missingMessage:
+                "Otwórz link z wiadomości e-mail, aby potwierdzić adres. Jeśli adres został już potwierdzony, zaloguj się w aplikacji Gardenflow.",
+            }
+          : {
+              confirmedTitle: "Email address confirmed",
+              confirmedMessage:
+                "Your Gardenflow account is ready. On a computer, close this page, open the app on your phone, and sign in.",
+              confirmedMobileMessage:
+                "Your email address is confirmed. Open Gardenflow to finish signing in.",
+              openApp: "Open Gardenflow",
+              mobileHint:
+                "If the app does not open after selecting the button, return to it and sign in.",
+              errorTitle: "We couldn't confirm your email",
+              errorMessage:
+                "This link is invalid or has expired. Request a new confirmation email and use its link.",
+              missingTitle: "Email confirmation",
+              missingMessage:
+                "Open the link from your email to confirm your address. If it is already confirmed, sign in to Gardenflow.",
+            };
+
+        document.documentElement.lang = isPolish ? "pl" : "en";
+
+        const title = document.getElementById("title");
+        const message = document.getElementById("message");
+        const action = document.getElementById("open-app");
+        const hint = document.getElementById("hint");
+        const query = new URLSearchParams(window.location.search);
+        const fragment = new URLSearchParams(window.location.hash.slice(1));
+        const code = query.get("code") || fragment.get("code");
+        const hasError =
+          query.has("error") ||
+          query.has("error_code") ||
+          query.has("error_description") ||
+          fragment.has("error") ||
+          fragment.has("error_code") ||
+          fragment.has("error_description");
+        const isMobile =
+          /android|iphone|ipad|ipod/i.test(navigator.userAgent) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+        if (hasError) {
+          title.textContent = messages.errorTitle;
+          message.textContent = messages.errorMessage;
+        } else if (code) {
+          title.textContent = messages.confirmedTitle;
+          message.textContent = isMobile
+            ? messages.confirmedMobileMessage
+            : messages.confirmedMessage;
+
+          if (isMobile) {
+            const appCallback = new URL("com.gardenflow.lab://auth-callback");
+            appCallback.searchParams.set("code", code);
+            action.href = appCallback.toString();
+            action.textContent = messages.openApp;
+            action.hidden = false;
+            hint.textContent = messages.mobileHint;
+            hint.hidden = false;
+          }
+        } else {
+          title.textContent = messages.missingTitle;
+          message.textContent = messages.missingMessage;
+        }
+
+        if (query.size > 0 || fragment.size > 0) {
+          window.history.replaceState(null, "", window.location.pathname);
+        }
+      })();
+    </script>
+  </body>
+</html>
