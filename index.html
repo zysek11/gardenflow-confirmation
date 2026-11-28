@@ -220,12 +220,21 @@
                 "Twoje konto Gardenflow jest gotowe. Na komputerze możesz zamknąć tę stronę, otworzyć aplikację na telefonie i zalogować się.",
               confirmedMobileMessage:
                 "Twój adres e-mail został potwierdzony. Otwórz Gardenflow, aby dokończyć logowanie.",
+              recoveryTitle: "Link do zmiany hasła jest gotowy",
+              recoveryMessage:
+                "Otwórz aplikację Gardenflow na telefonie, aby ustawić nowe hasło. Jeśli otwierasz tę stronę na komputerze, wróć do telefonu, na którym rozpoczęto resetowanie.",
+              recoveryMobileMessage:
+                "Otwórz Gardenflow, aby ustawić nowe hasło.",
+              continueRecovery: "Ustaw nowe hasło w Gardenflow",
               openApp: "Otwórz Gardenflow",
               mobileHint:
                 "Jeśli aplikacja nie otworzy się po wybraniu przycisku, wróć do niej i zaloguj się.",
               errorTitle: "Nie udało się potwierdzić adresu",
               errorMessage:
                 "Ten link jest nieprawidłowy albo wygasł. Poproś o wysłanie nowego linku potwierdzającego.",
+              recoveryErrorTitle: "Nie udało się otworzyć resetowania hasła",
+              recoveryErrorMessage:
+                "Ten link jest nieprawidłowy albo wygasł. Poproś o wysłanie nowego linku resetującego.",
               missingTitle: "Potwierdzenie adresu e-mail",
               missingMessage:
                 "Otwórz link z wiadomości e-mail, aby potwierdzić adres. Jeśli adres został już potwierdzony, zaloguj się w aplikacji Gardenflow.",
@@ -236,12 +245,21 @@
                 "Your Gardenflow account is ready. On a computer, close this page, open the app on your phone, and sign in.",
               confirmedMobileMessage:
                 "Your email address is confirmed. Open Gardenflow to finish signing in.",
+              recoveryTitle: "Your password reset link is ready",
+              recoveryMessage:
+                "Open Gardenflow on your phone to choose a new password. If this page is open on a computer, return to the phone where you started the reset.",
+              recoveryMobileMessage:
+                "Open Gardenflow to choose a new password.",
+              continueRecovery: "Set a new password in Gardenflow",
               openApp: "Open Gardenflow",
               mobileHint:
                 "If the app does not open after selecting the button, return to it and sign in.",
               errorTitle: "We couldn't confirm your email",
               errorMessage:
                 "This link is invalid or has expired. Request a new confirmation email and use its link.",
+              recoveryErrorTitle: "We couldn't open password reset",
+              recoveryErrorMessage:
+                "This link is invalid or has expired. Request a new password reset link.",
               missingTitle: "Email confirmation",
               missingMessage:
                 "Open the link from your email to confirm your address. If it is already confirmed, sign in to Gardenflow.",
@@ -256,6 +274,9 @@
         const query = new URLSearchParams(window.location.search);
         const fragment = new URLSearchParams(window.location.hash.slice(1));
         const code = query.get("code") || fragment.get("code");
+        const isRecovery =
+          query.get("flow") === "recovery" ||
+          fragment.get("flow") === "recovery";
         const hasError =
           query.has("error") ||
           query.has("error_code") ||
@@ -267,20 +288,41 @@
           /android|iphone|ipad|ipod/i.test(navigator.userAgent) ||
           (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
+        if (isRecovery) {
+          document.title = isPolish
+            ? "Gardenflow — reset hasła"
+            : "Gardenflow — password reset";
+        }
+
         if (hasError) {
-          title.textContent = messages.errorTitle;
-          message.textContent = messages.errorMessage;
+          title.textContent = isRecovery
+            ? messages.recoveryErrorTitle
+            : messages.errorTitle;
+          message.textContent = isRecovery
+            ? messages.recoveryErrorMessage
+            : messages.errorMessage;
         } else if (code) {
-          title.textContent = messages.confirmedTitle;
-          message.textContent = isMobile
-            ? messages.confirmedMobileMessage
-            : messages.confirmedMessage;
+          title.textContent = isRecovery
+            ? messages.recoveryTitle
+            : messages.confirmedTitle;
+          message.textContent = isRecovery
+            ? isMobile
+              ? messages.recoveryMobileMessage
+              : messages.recoveryMessage
+            : isMobile
+              ? messages.confirmedMobileMessage
+              : messages.confirmedMessage;
 
           if (isMobile) {
             const appCallback = new URL("com.gardenflow.lab://auth-callback");
             appCallback.searchParams.set("code", code);
+            if (isRecovery) {
+              appCallback.searchParams.set("flow", "recovery");
+            }
             action.href = appCallback.toString();
-            action.textContent = messages.openApp;
+            action.textContent = isRecovery
+              ? messages.continueRecovery
+              : messages.openApp;
             action.hidden = false;
             hint.textContent = messages.mobileHint;
             hint.hidden = false;
